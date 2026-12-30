@@ -1,0 +1,16 @@
+{
+  "name": "mindverse-model",
+  "version": "0.1.0",
+  "description": "MindVerse live signal model: knowledge tracing with fused voice, pupil and conversation evidence, plus a Thompson-sampling bandit that learns which explanation format works for each student. Simulation prototype.",
+  "type": "module",
+  "license": "MIT",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "test": "node --test test/",
+    "simulate": "node src/simulate.mjs",
+    "example": "node examples/sofia.mjs",
+    "eval:assistments": "node eval/assistments.mjs",
+    "eval:ednet": "node eval/ednet.mjs",
+    "demo": "node demo/serve.mjs"
+  }
+}

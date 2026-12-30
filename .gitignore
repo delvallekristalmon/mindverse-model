@@ -1,0 +1,4 @@
+node_modules/
+.DS_Store
+# public datasets are downloaded, never committed (see eval/README.md)
+data/
