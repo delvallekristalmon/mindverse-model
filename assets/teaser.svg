@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 330" font-family="Helvetica, Arial, sans-serif">
+  <rect width="880" height="330" fill="#ffffff"/>
+  <text x="24" y="34" font-size="17" font-weight="700" fill="#111827">Median time to master 8 fraction skills · 5,000 simulated student agents</text>
+  <text x="24" y="56" font-size="13" fill="#6b7280">Same students, four teaching policies. Lower is better. Brackets: 95% bootstrap CI.</text>
+  <g font-size="14" fill="#111827" text-anchor="end">
+    <text x="250" y="103">Fixed (one verbal explanation)</text>
+    <text x="250" y="153">Random format</text>
+    <text x="250" y="203" font-weight="700">MindVerse adaptive</text>
+    <text x="250" y="253">Oracle (upper bound)</text>
+  </g>
+  <!-- scale: 0–90 min over 560 px, x0 = 265 -->
+  <rect x="265" y="84" width="522.7" height="28" fill="#9ca3af"/>
+  <rect x="265" y="134" width="497.8" height="28" fill="#9ca3af"/>
+  <rect x="265" y="184" width="460.4" height="28" fill="#5b4dff"/>
+  <rect x="265" y="234" width="398.2" height="28" fill="#d1d5db"/>
+  <g font-size="14" font-weight="700" fill="#111827">
+    <text x="795" y="103">84 min</text>
+    <text x="770" y="153">80 min</text>
+    <text x="733" y="203" fill="#5b4dff">74 min  (−12%)</text>
+    <text x="671" y="253">64 min</text>
+  </g>
+  <line x1="265" y1="275" x2="825" y2="275" stroke="#9ca3af"/>
+  <g font-size="12" fill="#6b7280" text-anchor="middle">
+    <text x="265" y="293">0</text><text x="451.7" y="293">30</text><text x="638.3" y="293">60</text><text x="825" y="293">90 min</text>
+  </g>
+  <text x="24" y="318" font-size="12" fill="#6b7280">Simulated agents, not a clinical result. Real-data tests of the response-time channel: ASSISTments and EdNet (see the report).</text>
+</svg>
