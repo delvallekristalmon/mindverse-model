@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MindVerse · live demo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0b1840;--ink:#0f1e52;--cream:#f4eee3;--paper:#fbf8f2;--gold:#e9b46a;--warm:#ffd9a8;--violet:#5b4dff;--mute:#6b7596;--line:#0f1e521f;--ok:#2f9e6b;--bad:#d4574a;
+  --serif:"Instrument Serif",Georgia,serif;--sans:"Instrument Sans",system-ui,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 var(--sans)}
+button{font:inherit;cursor:pointer}
+.wrap{max-width:1240px;margin:0 auto;padding:24px 20px 60px}
+header{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin-bottom:20px}
+header h1{margin:0;font:400 30px/1 var(--serif);letter-spacing:-.02em}header h1 em{color:var(--violet)}
+header small{color:var(--mute)}
+.btn{border:0;border-radius:999px;padding:12px 22px;background:var(--navy);color:#fff;font-weight:500}
+.btn:hover{background:var(--violet)}.btn.line{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.btn:disabled{opacity:.4;cursor:default}
+.card{background:#fff;border-radius:20px;box-shadow:0 0 0 1px var(--line),0 20px 50px -30px #0f1e5240;padding:28px}
+
+/* intro */
+#intro{max-width:720px;margin:40px auto}
+#intro h2{font:400 clamp(34px,5vw,52px)/1.02 var(--serif);letter-spacing:-.03em;margin:0 0 14px}
+#intro h2 em{color:var(--violet)}
+#intro p{color:#0f1e52c4;margin:0 0 14px}
+.opts{display:grid;gap:12px;margin:22px 0}
+.opt{display:flex;gap:14px;align-items:flex-start;padding:14px 16px;border-radius:14px;box-shadow:inset 0 0 0 1px var(--line)}
+.opt input{margin-top:5px;accent-color:var(--violet)}.opt b{display:block}.opt span{font-size:14px;color:var(--mute)}
+.lang{display:flex;gap:8px;align-items:center;margin-bottom:18px}.lang select{font:inherit;padding:6px 10px;border-radius:10px}
+.note{font-size:13px;color:var(--mute)}
+
+/* lesson + panel */
+#run{display:none;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:20px;align-items:start}
+#run.on{display:grid}
+.tag{display:inline-block;padding:4px 10px;border-radius:999px;font:600 11.5px/1.4 var(--sans);letter-spacing:.12em;text-transform:uppercase;background:#5b4dff14;color:var(--violet)}
+.tag.visual{background:#e9b46a26;color:#a5671a}.tag.hands-on{background:#2f9e6b1f;color:var(--ok)}
+#skillName{font:400 28px/1.1 var(--serif);margin:10px 0 18px}
+#explain{min-height:250px;display:grid;place-items:center;text-align:center;padding:10px;border-radius:16px;background:var(--paper)}
+#explain p{max-width:34em;margin:10px auto;font-size:17px}
+#explain svg{max-width:100%;height:auto}
+#explain .say{font:italic 400 22px/1.35 var(--serif);text-align:left}
+#q{margin-top:22px;padding-top:20px;border-top:1px solid var(--line)}
+#qText{font:400 26px/1.2 var(--serif);margin:0 0 14px}
+.answer{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.answer input{flex:1;min-width:180px;font:inherit;padding:12px 14px;border-radius:12px;border:1px solid #0f1e5233}
+#heard{min-height:24px;margin:10px 0 0;font:italic 400 18px/1.3 var(--serif);color:var(--mute)}
+#feedback{min-height:26px;margin-top:10px;font-weight:600}
+#feedback.ok{color:var(--ok)}#feedback.bad{color:var(--bad)}
+.mic{display:inline-flex;align-items:center;gap:8px;font-size:14px;color:var(--mute)}
+.mic i{width:10px;height:10px;border-radius:50%;background:#ccc}.mic.live i{background:var(--bad);box-shadow:0 0 0 4px #d4574a33}
+
+.panel{display:grid;gap:14px}
+.panel h3{margin:0 0 10px;font:600 11.5px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
+.cam{position:relative;border-radius:14px;overflow:hidden;background:#0b1840;aspect-ratio:16/9}
+.cam video,.cam canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scaleX(-1)}
+.cam .off{position:absolute;inset:0;display:grid;place-items:center;color:#f4eee3a6;font-size:14px}
+.row{display:flex;justify-content:space-between;gap:10px;font-size:14px;padding:5px 0;border-bottom:1px solid #0f1e520f}
+.row b{font-variant-numeric:tabular-nums}
+.meter{height:8px;border-radius:9px;background:#0f1e5212;overflow:hidden}.meter u{display:block;height:100%;background:var(--violet);width:0;transition:width .12s}
+.bars .b{display:grid;grid-template-columns:110px 1fr 46px;gap:10px;align-items:center;font-size:13.5px;padding:3px 0}
+.bars .t{height:10px;border-radius:9px;background:#0f1e5212;position:relative;overflow:hidden}
+.bars .t u{position:absolute;top:0;bottom:0;background:var(--violet)}
+.bars .t.c u{left:50%}
+.bars .t.c::after{content:"";position:absolute;left:50%;top:-2px;bottom:-2px;width:1px;background:#0f1e5266}
+.bars .t .th{position:absolute;top:-2px;bottom:-2px;width:2px;background:var(--gold)}
+.bars .v{text-align:right;font-variant-numeric:tabular-nums}
+#decision{font:italic 400 19px/1.3 var(--serif)}
+canvas.spark{width:100%;height:46px;display:block}
+
+/* report */
+#report{display:none;max-width:860px;margin:20px auto}
+#report.on{display:block}
+#report h2{font:400 clamp(34px,5vw,50px)/1 var(--serif);margin:0 0 6px}#report h2 em{color:var(--violet)}
+#report .big{font:400 24px/1.3 var(--serif);margin:18px 0}
+#report ul{padding-left:20px}#report li{margin:6px 0}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}
+.grid3 div{padding:16px;border-radius:14px;box-shadow:inset 0 0 0 1px var(--line)}
+.grid3 b{display:block;font:400 30px/1 var(--serif)}.grid3 span{font-size:13px;color:var(--mute)}
+@media(max-width:900px){#run.on{grid-template-columns:1fr}.grid3{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><h1>Mind<em>Verse</em> · live demo</h1><small>Research prototype · everything runs on this device</small></header>
+
+<section id="intro" class="card">
+  <h2>A tutor that listens to <em>how</em> you answer.</h2>
+  <p>You’ll do a short fractions lesson. After each explanation, answer out loud and say how you got it. While you answer, the model reads three things: whether you’re right, how your voice sounds (pauses, “um”, rising pitch), and, if you allow it, how much effort your pupils show. It uses them to estimate what you understand and to learn which kind of explanation works for you: visual, verbal or hands-on.</p>
+  <div class="lang"><label for="lang">Lesson language</label><select id="lang"><option value="en">English</option><option value="es">Español</option></select></div>
+  <div class="opts">
+    <label class="opt"><input type="checkbox" id="useMic" checked><div><b>Microphone</b><span>Pauses, pitch and speech rate are measured here, in the browser. To turn speech into text, Chrome uses its speech service. You can type instead.</span></div></label>
+    <label class="opt"><input type="checkbox" id="useCam"><div><b>Camera (optional, off by default)</b><span>Finds your eyes and measures the pupil against the iris, frame by frame. Frames are never stored or sent. Works best in good light, facing the screen, without glasses glare.</span></div></label>
+  </div>
+  <button class="btn" id="start">Start the lesson →</button>
+  <p id="startNote" role="status" aria-live="polite" style="margin:12px 0 0;max-width:34em;font-size:14px;line-height:1.5;color:#5b4dff"></p>
+  <noscript><p>This demo needs JavaScript. Run <code>npm run demo</code> and open http://localhost:5830/demo/ in Chrome.</p></noscript>
+  <p class="note" style="margin-top:16px">Only a few numbers per answer are kept, and only until you close this tab. You can download them at the end. This is a research prototype, not an assessment: it never grades you.</p>
+</section>
+
+<section id="run">
+  <div class="card">
+    <span class="tag" id="armTag">verbal</span>
+    <h2 id="skillName">…</h2>
+    <div id="explain"></div>
+    <div style="display:flex;justify-content:flex-end;margin-top:12px"><button class="btn" id="gotIt">Got it →</button></div>
+    <div id="q" hidden>
+      <p id="qText"></p>
+      <div class="answer">
+        <span class="mic" id="micState"><i></i><span>Listening…</span></span>
+        <input id="typed" placeholder="…or type your answer and why" autocomplete="off">
+        <button class="btn" id="done">Done</button>
+      </div>
+      <p id="heard"></p>
+      <p id="feedback"></p>
+    </div>
+    <div style="display:flex;justify-content:space-between;margin-top:18px"><button class="btn line" id="end">End and see my report</button><span class="note" id="progress"></span></div>
+  </div>
+  <div class="panel">
+    <div class="card" style="padding:18px">
+      <h3>Camera · pupil</h3>
+      <div class="cam"><video id="video" playsinline muted></video><canvas id="overlay" width="640" height="360"></canvas><div class="off" id="camOff">Camera off</div></div>
+      <canvas class="spark" id="spark" width="600" height="92"></canvas>
+      <div class="row"><span>Pupil / iris</span><b id="pRatio">–</b></div>
+      <h3 style="margin-top:14px">Microphone</h3>
+      <div class="meter"><u id="lvl"></u></div>
+    </div>
+    <div class="card" style="padding:18px">
+      <h3>Last answer</h3>
+      <div class="row"><span>Correct</span><b id="fCorrect">–</b></div>
+      <div class="row"><span>Time to start answering</span><b id="fLat">–</b></div>
+      <div class="row"><span>Fillers / self-corrections</span><b id="fFill">–</b></div>
+      <div class="row"><span>Final pitch rise</span><b id="fRise">–</b></div>
+      <div class="row"><span>Speech rate</span><b id="fRate">–</b></div>
+      <div class="row"><span>Voice confidence</span><b id="fConf">–</b></div>
+      <div class="row"><span>Pupil effort (TEPR)</span><b id="fTepr">–</b></div>
+      <h3 style="margin-top:14px">Evidence that you know it (log-likelihood)</h3>
+      <div class="bars" id="ev"></div>
+    </div>
+    <div class="card" style="padding:18px">
+      <h3>What the model believes</h3>
+      <div class="bars" id="mastery"></div>
+      <h3 style="margin-top:14px">Which explanation works for you</h3>
+      <div class="bars" id="arms"></div>
+      <h3 style="margin-top:14px">Decision</h3>
+      <p id="decision">–</p>
+    </div>
+  </div>
+</section>
+
+<section id="report" class="card"></section>
+</div>
+<script type="module" src="./app.mjs"></script>
+</body>
+</html>
